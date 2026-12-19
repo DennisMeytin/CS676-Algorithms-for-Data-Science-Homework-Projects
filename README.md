@@ -11,7 +11,7 @@ This repository holds my work for CS676. Each deliverable lives in its own folde
 | [`homework/`](homework/) | The homework exercises, one folder each with the script and its report(s): [`01_lr.py`](homework/homework_1/01_lr.py) (linear regression), [`02_logreg.py`](homework/homework_2/02_logreg.py) (logistic regression), [`03_cv.py`](homework/homework_3/03_cv.py) (k-fold cross validation, with reports for k = 5, 7 and 10), [`04_tree.py`](homework/homework_4/04_tree.py) (decision tree from scratch, with reports and decision-region plots for fits 1, 2, 3 and 4, shown [below](#homework-4-decision-tree)), [`05_kmeans.py`](homework/homework_5/05_kmeans.py) (k-means clustering from scratch, plus a seed sweep and a k sweep in [`05_kmeans_sweeps.py`](homework/homework_5/05_kmeans_sweeps.py), shown [below](#homework-5-k-means-clustering))|
 | [`projects/project_1/`](projects/project_1/) | **Project 1: Credibility Scoring** (see below) |
 | [`projects/project_2/`](projects/project_2/) | **Project 2: PersonaForge** (see below) |
-| `projects/project_3/` | Project 3 (not yet added) |
+| [`projects/project_3/`](projects/project_3/) | **Project 3: Kombat Kompanion** (see below) |
 
 ## Homework 4: Decision Tree
 
@@ -118,5 +118,17 @@ The live app needs an Anthropic API key. Copy `.env.example` to `.env`, add your
 ```bash
 uv run main.py --model claude-haiku-5-5    # live (billed to your key; about a cent per session on Haiku)
 ```
+
+No real keys are stored in this repository; `.env` is git-ignored.
+
+## Project 3: Kombat Kompanion
+
+A chatbot for Mortal Kombat Mobile players that answers questions with cited sources, built with Retrieval-Augmented Generation (RAG). It searches about 2,900 passages from the official help center, the Fandom wiki and hand-written summaries of community guides, and Claude writes each answer from the passages it is given. The Streamlit app shows the sources as cards, adds tier badges for the characters it mentions, and can read a screenshot from the game.
+
+**Headline result:** on a fixed evaluation set, the right source was in the top 6 results for 46 of 48 questions (MRR 0.86). The first version, a keyword search, found it for 27 of the first 35 (MRR 0.62). The proposal, every step and the conclusions are in [`projects/project_3/README.md`](projects/project_3/README.md).
+
+**Demo video:** [2 minutes on YouTube](https://youtu.be/D0-cTfUxpeo) (the narration is a computer voice).
+
+The project was developed in its own repository, [Kombat-Kompanion](https://github.com/DennisMeytin/Kombat-Kompanion), which has the full commit history. The folder here is a copy of the final version. How to run it is in the [project README](projects/project_3/README.md#how-to-run).
 
 No real keys are stored in this repository; `.env` is git-ignored.

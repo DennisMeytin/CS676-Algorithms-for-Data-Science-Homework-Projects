@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Generated data (rebuild with src/scrape_wiki.py and src/build_index.py)
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Game screenshots used for testing (can show the player name)
+screenshots/
